@@ -1,0 +1,10 @@
+{% extends 'base.html'%}
+
+{% block content %}
+    <main class="grid grid-cols-1 justify-center items-center w-full h-screen">
+      <section class="flex flex-col items-center justify-center h-screen space-y-5">
+        <h1 class="text-6xl sm:text-4xl font-bold font-serif">"Welcome to My Blog! 💖</h1>
+        <p class="text-4xl sm:text-2xl">"Your next favorite post is below - go ahead, <a href="{% url 'list' %}" class="text-red-400 font-semiboldbold font-sans text-4xl text-balance hover:text-green-400">click!</a>"</p>
+      </section>
+    </main>
+{% endblock %}
