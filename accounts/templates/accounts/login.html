@@ -1,0 +1,30 @@
+{% extends "base.html" %} {% load crispy_forms_tags %} {% block content %}
+
+<main
+  class="grid grid-cols-1 mx-auto h-screen bg-gradient-to-r from-[#2dd4bf] to-[#1f2937]"
+>
+  <section class="flex justify-center items-center">
+    <form
+      action=""
+      method="post"
+      class="border border-gray-700 p-8 rounded-4xl shadow-2xl space-y-4"
+    >
+      <h1 class="text-center font-extrabold text-4xl">Login</h1>
+      {% csrf_token %} {{ form|crispy }}
+      <button
+        type="submit"
+        class="w-full p-2 mx-auto rounded-4xl bg-gray-400 font-bold text-white hover:text-blue-600"
+      >
+        LOGIN
+      </button>
+      <p>
+        Don't have an account?
+        <a href="{% url 'register' %}" class="font-extrabold underline"
+          >SIGN UP</a
+        >
+      </p>
+    </form>
+  </section>
+</main>
+
+{% endblock %}

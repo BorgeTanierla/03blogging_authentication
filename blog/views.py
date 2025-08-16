@@ -1,12 +1,14 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Post
 from .forms import PostForm
+from django.contrib.auth.decorators import login_required
 
 
 def home(request):
     return render(request, 'blog/home.html')
 
 
+@login_required(login_url='home')
 def list_view(request):
     posts = Post.objects.all().order_by('-created_at')
     return render(request, 'blog/list_view.html', {
